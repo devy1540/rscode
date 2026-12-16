@@ -20,7 +20,8 @@ pub mod tree_sitter;
 use invalid_lines::InvalidLines;
 use tree_sitter::{TreeSitterBackend, TreeSitterJob, TreeSitterResult};
 
-/// Limit bracket lookahead to this many lines past the viewport, or this many untrusted lines after an edit.
+/// Bracket pairing looks this many lines past an accurate viewport for highlighting without pending edits.
+/// Otherwise it tokenizes up to this many lines starting at the first untrusted line.
 /// With tree-sitter this bounds the changed lines read outside the viewport.
 const BRACKET_TOKENIZE_LINES: usize = 20;
 
